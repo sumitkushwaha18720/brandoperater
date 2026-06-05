@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Growth Strategy & Consulting | Scaling Ambitious Brands | Brand Operators</title>
+  <meta name="description"
+    content="Scale with precision. Brand Operators provides the strategic roadmaps and operational excellence needed to transition your brand to the next level of global dominance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/index.css" />
+  <link rel="stylesheet" href="/styles/enhancement.css">
+</head>
+
+<body style="overflow: hidden;">
+  <div id="scroll-bar" style="position:fixed; top:0; left:0; height:2px; background:#c6f135; width:0%; z-index:9999; transition: width 0.05s linear; box-shadow: 0 0 8px #c6f135, 0 0 20px rgba(198,241,53,0.4);"></div>
+
+  <!-- --------------------------------------------- PRELOADER --------------------------------------------- -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-label">BRAND OPERATORS</div>
+    <div class="preloader-words">
+      <span class="preloader-word" id="pw-0">PLAN</span>
+      <span class="preloader-word" id="pw-1">EXECUTE</span>
+      <span class="preloader-word" id="pw-2">SCALE</span>
+    </div>
+    <div class="preloader-counter" id="preloaderCounter">000</div>
+    <div class="preloader-progress-track">
+      <div class="preloader-progress-fill" id="preloaderFill"></div>
+    </div>
+  </div>
+
+  <div id="appWrapper" style="opacity: 0; transition: opacity 0.5s ease-out;">
+
+  <!-- Persistent Particle Canvas -->
+  <canvas id="bgParticles"></canvas>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- --------------------------------------------- HEADER --------------------------------------------- -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="/" class="logo" id="logo">
+        <svg class="logo-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" rx="20" fill="var(--accent, #c8f135)" />
+            <path d="M 32 20 L 32 80" stroke="#0d0d0d" stroke-width="16" stroke-linecap="round" />
+            <circle cx="52" cy="62" r="18" stroke="#0d0d0d" stroke-width="16" />
+            <path d="M 60 29 L 84 29 L 84 53 Z" fill="#0d0d0d" />
+          </svg>
+        <span class="logo-text">brand<span class="logo-accent">operators</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <ul class="nav-list">
+          <li class="nav-item has-mega" data-mega="services">
+            <a href="/services.html" class="nav-link active">Services <svg class="chevron" width="10" height="6"
+                viewBox="0 0 10 6">
+                <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" />
+              </svg></a>
+          </li>
+          <li class="nav-item has-mega" data-mega="industries">
+            <a href="/#clients" class="nav-link">Industries <svg class="chevron" width="10" height="6"
+                viewBox="0 0 10 6">
+                <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" />
+              </svg></a>
+          </li>
+          <li class="nav-item"><a href="/#process" class="nav-link">How We Work</a></li>
+          <li class="nav-item"><a href="/#why-us" class="nav-link">Why Us</a></li>
+          <li class="nav-item"><a href="/#different" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+
+      <a href="/contact.html" class="header-cta" id="headerCta">Get Free Strategy Call</a>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mega: Services -->
+    <div class="mega-menu" id="megaServices" data-mega-id="services">
+      <div class="mega-inner">
+        <div class="mega-col mega-desc">
+          <h3>Services</h3>
+          <p>Everything your brand needs - under one roof. Strategy to execution.</p>
+          <a href="/services.html" class="mega-view-all">View all Services <span>&rarr;</span></a>
+        </div>
+        <div class="mega-col mega-links">
+          <a href="/services/social-media.html">Social Media Marketing</a>
+          <a href="/services/paid-ads.html">Paid Advertising</a>
+          <a href="/services/seo.html">Search Engine Optimization (SEO)</a>
+          <a href="/services/influencer-marketing.html">Influencer Marketing</a>
+          <a href="/services/content-marketing.html">Content Marketing</a>
+          <a href="/services/digital-design.html">Digital Design</a>
+          <a href="/services/ui-ux-design.html">UI/UX Design</a>
+          <a href="/services/web-design.html">Web Design</a>
+        </div>
+        <div class="mega-col mega-links">
+          <a href="/services/branding.html">Branding</a>
+          <a href="/services/cro.html">Conversion Rate Optimization (CRO)</a>
+          <a href="/services/email-marketing.html">Email Marketing &amp; Automation</a>
+          <a href="/services/strategic-pr.html">Strategic Public Relations (PR)</a>
+          <a href="/services/strategy-consulting.html" class="active">Strategy &amp; Consulting</a>
+          <a href="/services/community-management.html">Community Management</a>
+          <a href="/services/analytics.html">Web Analytics</a>
+          <a href="/services/development.html">Development</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay">
+    <nav class="mobile-nav">
+      <div class="mobile-nav-item accordion" data-accordion="services">
+        <button class="accordion-trigger">Our Services <svg class="chevron" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+        <div class="accordion-panel">
+          <a href="/services/social-media.html">Social Media Marketing</a>
+          <a href="/services/paid-ads.html">Paid Advertising</a>
+          <a href="/services/seo.html">SEO</a>
+          <a href="/services/influencer-marketing.html">Influencer Marketing</a>
+          <a href="/services/content-marketing.html">Content Marketing</a>
+          <a href="/services/digital-design.html">Digital Design</a>
+          <a href="/services/ui-ux-design.html">UI/UX Design</a>
+          <a href="/services/web-design.html">Web Design</a>
+          <a href="/services/branding.html">Branding</a>
+          <a href="/services/cro.html">CRO</a>
+          <a href="/services/email-marketing.html">Email Marketing</a>
+          <a href="/services/strategic-pr.html">PR</a>
+          <a href="/services/strategy-consulting.html">Strategy</a>
+          <a href="/services/community-management.html">Community Management</a>
+          <a href="/services/analytics.html">Analytics</a>
+          <a href="/services/development.html">Development</a>
+        </div>
+      </div>
+      <a href="/#process" class="mobile-nav-item">How We Work</a>
+      <a href="/#why-us" class="mobile-nav-item">Why Us</a>
+      <a href="/#different" class="mobile-nav-item">About</a>
+      <a href="/contact.html" class="mobile-cta">Get Free Strategy Call</a>
+    </nav>
+  </div>
+
+  <!-- --------------------------------------------- HERO SECTION --------------------------------------------- -->
+  <section class="hero" id="hero" style="min-height: 80vh; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; z-index: 1;">
+    <div class="liquid-canvas-container"></div>
+    <div class="hero-content" style="z-index: 2; position: relative;">
+      <p class="eyebrow reveal">OPERATIONAL EXCELLENCE</p>
+      <h1 class="hero-title reveal">
+        <span class="hero-title-line">Growth Strategy</span>
+        <span class="hero-title-line"><em>& Consulting</em></span>
+      </h1>
+      <p class="hero-sub reveal">Scaling a brand isn't about luck; it's about systems. We provide the high-level strategy and operational roadmaps your brand needs to transition from six to seven figures and beyond.</p>
+      <div class="hero-cta-group reveal" style="margin-top: 2rem;">
+        <a href="/contact.html" class="btn btn-primary btn-lg">Scale My Business</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------- STRATEGIC PILLARS --------------------------------------------- -->
+  <section class="pillars" style="padding: 100px 0; background: var(--bg-alt);">
+    <div class="container">
+      <div class="services-grid">
+        <div class="service-card liquid-glass reveal">
+          <span class="service-num">01</span>
+          <h3>Market Analysis</h3>
+          <p>Deep-dive research into your industry, competitors, and target demographics to identify untapped growth opportunities.</p>
+        </div>
+        <div class="service-card liquid-glass reveal">
+          <span class="service-num">02</span>
+          <h3>Omnichannel Plan</h3>
+          <p>Developing a synchronized marketing roadmap that ensures all your channels work together as a single growth engine.</p>
+        </div>
+        <div class="service-card liquid-glass reveal">
+          <span class="service-num">03</span>
+          <h3>Unit Economics</h3>
+          <p>Auditing your cost-per-acquisition, lifetime value, and margins to ensure scaling is both profitable and sustainable.</p>
+        </div>
+        <div class="service-card liquid-glass reveal">
+          <span class="service-num">04</span>
+          <h3>Scale Ops</h3>
+          <p>Optimizing your internal workflows and partnership structures to handle the increased demand of a rapidly growing brand.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------- HOOK --------------------------------------------- -->
+  <section class="hook" id="hook">
+    <div class="container">
+      <div class="hook-block reveal">
+        <div class="hook-accent-line"></div>
+        <blockquote class="hook-quote">
+          Tactics without strategy<br>
+          <em>is the noise before defeat.</em>
+        </blockquote>
+        <p class="hook-body">
+          Most agencies focus on clicks. We focus on business outcomes. Our consulting practice is designed for founders who want to build a lasting legacy, not just a temporary spike in traffic.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------- FOOTER --------------------------------------------- -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="logo">
+            <svg class="logo-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" rx="20" fill="var(--accent, #c8f135)" />
+            <path d="M 32 20 L 32 80" stroke="#0d0d0d" stroke-width="16" stroke-linecap="round" />
+            <circle cx="52" cy="62" r="18" stroke="#0d0d0d" stroke-width="16" />
+            <path d="M 60 29 L 84 29 L 84 53 Z" fill="#0d0d0d" />
+          </svg>
+            <span class="logo-text">brand<span class="logo-accent">operators</span></span>
+          </a>
+          <p class="footer-tagline">Brand Operators - Digital Marketing Systems Built for Scale</p>
+          <p class="footer-desc">A global 360- marketing agency building predictable growth engines for ambitious
+            brands.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-tag">Brand Operators - Digital Marketing Systems Built for Scale</p>
+        <p>&copy; 2025 Brand Operators. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  </div> <!-- end appWrapper -->
+
+  <script type="module" src="/main.js"></script>
+  <script src="/js/blur-text.js" defer></script>
+  <script src="/js/scroll-enhance.js" defer></script>
+</body>
+
+</html>

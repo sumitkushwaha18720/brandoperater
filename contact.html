@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Strategy Call - Brand Operators</title>
+  <meta name="description" content="Book a 15-minute strategy session with Brand Operators. Let's build a marketing team that actually ships." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/index.css" />
+  <style>
+    /* ── CONTACT HUB STYLES ── */
+    .contact-hub {
+      padding: var(--space-32) 0;
+      background: var(--bg);
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-16);
+      align-items: flex-start;
+      margin-top: var(--space-16);
+    }
+    .contact-value {
+      position: sticky;
+      top: 120px;
+    }
+    .contact-value h1 {
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      margin-bottom: var(--space-6);
+      line-height: 1.1;
+    }
+    .contact-value h1 i { font-style: normal; color: var(--accent); }
+    .contact-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: var(--space-8);
+    }
+    .contact-deliverables {
+      margin-bottom: var(--space-8);
+    }
+    .contact-deliverables h3 {
+      font-size: 1.25rem; margin-bottom: var(--space-4);
+    }
+    .deliverable-list {
+      list-style: none; padding: 0; margin: 0;
+    }
+    .deliverable-list li {
+      display: flex; align-items: flex-start; gap: var(--space-3);
+      margin-bottom: var(--space-3);
+      color: var(--text-muted); padding-left: 0;
+    }
+    .deliverable-list li::before {
+      content: '->'; color: var(--accent);
+      font-family: monospace; font-size: 1.1rem;
+      padding-top: 2px;
+    }
+    .contact-video-wrap {
+      margin-top: 0;
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+      /* Restoring the sleek circular fade effect, widened slightly to accommodate the larger scaled robot */
+      -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 65%, transparent 100%);
+      mask-image: radial-gradient(ellipse at 50% 50%, black 65%, transparent 100%);
+    }
+    .contact-video-wrap video {
+      width: 135%;
+      margin-left: -17%;
+      height: auto;
+      object-fit: cover;
+      display: block;
+      mix-blend-mode: screen; 
+      opacity: 1; filter: contrast(1.15) brightness(1.05);
+    }
+
+    /* Form Styles */
+    .contact-form-card {
+      background: var(--surface-low);
+      border: 1px solid var(--outline-faint);
+      border-radius: var(--radius-xl);
+      padding: var(--space-12);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+      position: relative; overflow: hidden;
+    }
+    .contact-form-card::before {
+      content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 60%;
+      background: radial-gradient(circle at top right, rgba(200,241,53,0.06), transparent 70%);
+      pointer-events: none;
+    }
+    .contact-form-card h2 {
+      font-size: 2rem; margin-bottom: var(--space-2);
+    }
+    .contact-form-card p.form-sub {
+      color: var(--text-muted); margin-bottom: var(--space-8);
+    }
+    
+    .form-group {
+      margin-bottom: var(--space-6);
+      position: relative;
+    }
+    .form-row {
+      display: flex; gap: var(--space-4);
+    }
+    .form-row .form-group { flex: 1; }
+    
+    .form-group label {
+      display: block; margin-bottom: var(--space-2);
+      font-size: 0.9rem; font-weight: 500; color: var(--text-dim);
+    }
+    .form-control {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--outline);
+      color: var(--text);
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+      outline: none;
+    }
+    .form-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200,241,53,0.15);
+    }
+    select.form-control {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23C8F135' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      cursor: pointer;
+    }
+    option { background: var(--surface); color: var(--text); }
+    
+    .submit-btn {
+      width: 100%;
+      margin-top: var(--space-4);
+      padding: var(--space-4) var(--space-8);
+      font-size: 1.1rem; display: block; text-align: center;
+    }
+
+    @media (max-width: 992px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-value { position: relative; top: 0; }
+      .contact-form-card { padding: var(--space-8); }
+    }
+    @media (max-width: 600px) {
+      .form-row { flex-direction: column; gap: 0; }
+    }
+  </style>
+  <link rel="stylesheet" href="/styles/enhancement.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="scroll-bar" style="position:fixed; top:0; left:0; height:2px; background:#c6f135; width:0%; z-index:9999; transition: width 0.05s linear; box-shadow: 0 0 8px #c6f135, 0 0 20px rgba(198,241,53,0.4);"></div>
+  <div class="page-transition" id="pageTransition"></div>
+  <canvas id="bgParticles"></canvas>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- --------------- HEADER --------------- -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="./index.html" class="logo" id="logo">
+        <svg class="logo-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" rx="20" fill="var(--accent, #c8f135)" />
+            <path d="M 32 20 L 32 80" stroke="#0d0d0d" stroke-width="16" stroke-linecap="round" />
+            <circle cx="52" cy="62" r="18" stroke="#0d0d0d" stroke-width="16" />
+            <path d="M 60 29 L 84 29 L 84 53 Z" fill="#0d0d0d" />
+          </svg>
+        <span class="logo-text">brand<span class="logo-accent">operators</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <ul class="nav-list">
+          <li class="nav-item has-mega" data-mega="services">
+            <a href="/services.html" class="nav-link">Services <svg class="chevron" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+          </li>
+          <li class="nav-item has-mega" data-mega="industries">
+            <a href="/#clients" class="nav-link">Industries <svg class="chevron" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+          </li>
+          <li class="nav-item"><a href="/#process" class="nav-link">How We Work</a></li>
+          <li class="nav-item"><a href="/#why-us" class="nav-link">Why Us</a></li>
+          <li class="nav-item"><a href="/#different" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+
+      <a href="/contact.html" class="header-cta" id="headerCta">Get Free Strategy Call</a>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- --------------- CONTACT HUB --------------- -->
+  <main class="contact-hub">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Left: Value Prop & Info -->
+        <div class="contact-value">
+          <h1>Let's build a <i>growth engine</i> for your brand.</h1>
+          <p class="contact-sub">Stop guessing what works. Book a free 15-minute Strategy Session with our growth experts. No obligations, purely actionable insights.</p>
+          
+          <div class="contact-deliverables">
+            <h3>What you'll walk away with:</h3>
+            <ul class="deliverable-list">
+              <li>A brutal audit of your current funnels</li>
+              <li>Untapped revenue opportunities revealed</li>
+              <li>A custom 360° scaling blueprint</li>
+            </ul>
+          </div>
+
+          <div class="contact-video-wrap">
+            <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260307_083826_e938b29f-a43a-41ec-a153-3d4730578ab8.mp4" autoplay loop muted playsinline></video>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="contact-form-card">
+          <h2>Apply for your Strategy Call</h2>
+          <p class="form-sub">We only take on 4 new partners per month.</p>
+
+          <form action="#" method="POST" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" class="form-control" required placeholder="John">
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" class="form-control" required placeholder="Doe">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Work Email</label>
+              <input type="email" id="email" name="email" class="form-control" required placeholder="john@company.com">
+            </div>
+
+            <div class="form-group">
+              <label for="company">Company / Brand Name</label>
+              <input type="text" id="company" name="company" class="form-control" required placeholder="Acme Corp">
+            </div>
+
+            <div class="form-group">
+              <label for="revenue">Monthly Revenue</label>
+              <select id="revenue" name="revenue" class="form-control">
+                <option value="under10k">Under $10k / mo</option>
+                <option value="10k-50k">$10k - $50k / mo</option>
+                <option value="50k-100k">$50k - $100k / mo</option>
+                <option value="100k-500k">$100k - $500k / mo</option>
+                <option value="500k+">$500k+ / mo</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="goals">Biggest Growth Hurdle Right Now?</label>
+              <input type="text" id="goals" name="goals" class="form-control" placeholder="e.g. CAC is too high, scaling FB ads...">
+            </div>
+
+            <button type="submit" class="submit-btn btn btn-primary pulse-btn">Lock In My Session</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- --------------- FOOTER --------------- -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="./index.html" class="logo">
+            <svg class="logo-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" rx="20" fill="var(--accent, #c8f135)" />
+            <path d="M 32 20 L 32 80" stroke="#0d0d0d" stroke-width="16" stroke-linecap="round" />
+            <circle cx="52" cy="62" r="18" stroke="#0d0d0d" stroke-width="16" />
+            <path d="M 60 29 L 84 29 L 84 53 Z" fill="#0d0d0d" />
+          </svg>
+            <span class="logo-text">brand<span class="logo-accent">operators</span></span>
+          </a>
+          <p class="footer-tagline">Brand Operators - Where Strategy Meets Scale</p>
+          <p class="footer-desc">A global 360- marketing agency building predictable growth engines for ambitious brands.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="/services/social-media.html">Social Media Marketing</a>
+          <a href="/services/paid-ads.html">Paid Advertising</a>
+          <a href="/services/seo.html">SEO &amp; Organic Growth</a>
+          <a href="/services/content-marketing.html">Content Marketing</a>
+          <a href="/services/branding.html">Branding</a>
+          <a href="/services/web-design.html">Web Design</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="/#why-us">Why Us</a>
+          <a href="/#process">How We Work</a>
+          <a href="/#results">Results</a>
+          <a href="/#different">About</a>
+          <a href="./contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="#">LinkedIn</a>
+          <a href="#">Instagram</a>
+          <a href="#">Twitter / X</a>
+          <a href="#">YouTube</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-tag">Brand Operators - Where Strategy Meets Scale</p>
+        <p>&copy; 2026 Brand Operators. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/main.js"></script>
+  <script src="/js/blur-text.js" defer></script>
+  <script src="/js/scroll-enhance.js" defer></script>
+</body>
+</html>
+
+
